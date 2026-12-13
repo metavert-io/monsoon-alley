@@ -4,7 +4,7 @@
 
 A street at night in a monsoon cloudburst, made with [Daedala](https://github.com/metavert-io/daedala) and shown live in three.js WebGPU. Daedala generates the street (the buildings, their weathering, the wires, the rubbish) and checks it; in the page its solvers run live: the flood, the wind, the cables, the cloth, the spray and the falling sign.
 
-<!-- DEMO_REEL -->
+https://github.com/user-attachments/assets/ace995a6-d592-4a53-8db1-920e9b00b08b
 
 **Watch the storm** plays a directed storm of about 70 seconds with captions and sound. **Explore** hands you the camera and the controls.
 

@@ -1,0 +1,40 @@
+{
+  "name": "monsoon-alley",
+  "title": "Monsoon Alley",
+  "description": "A street at night in a monsoon cloudburst: buildings, flooding, cables, cloth, steam and a falling sign, made with Daedala and shown live in three.js WebGPU.",
+  "thumbnail": {
+    "src": "thumbnail.jpg",
+    "alt": "Monsoon Alley at night: paper lanterns and pink and green neon signs over a rain-soaked, reflective street, with cars and steam further down the block."
+  },
+  "cli": "node --import ./tools/register.mjs tools/daedala-cli.mjs",
+  "scenes": [
+    "scenes/*.ts"
+  ],
+  "bakes": [
+    {
+      "name": "bake",
+      "run": "node --import ./tools/register.mjs bake.mjs",
+      "outputs": [
+        "web/public/data/*.bin",
+        "web/public/data/manifest.json"
+      ],
+      "scenes": [
+        "scenes/*.ts"
+      ],
+      "doc": "Cooks the city, the storm (three minutes of rain and flood), the clutter, the sign and the covers, and writes the page's packs and manifest."
+    }
+  ],
+  "outputs": [
+    "web/public/data/**"
+  ],
+  "params": "daedala.params.json",
+  "page": {
+    "dev": "http://127.0.0.1:5173/",
+    "preview": "http://127.0.0.1:4173/",
+    "run": "npm run dev",
+    "build": "npx vite build web",
+    "dist": "web/dist",
+    "shot": "node tools/shot.mjs <url> <out.png>"
+  },
+  "daedala": ">=0.1.0"
+}

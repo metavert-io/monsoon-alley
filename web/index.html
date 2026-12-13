@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Monsoon Alley</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #020306; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    #hud { position: fixed; left: 26px; bottom: 22px; color: #e9ecf1; pointer-events: none; text-shadow: 0 1px 14px #000c; }
+    #hud .k { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; opacity: .6; }
+    #hud .t { font-size: 30px; font-weight: 650; margin-top: 4px; }
+    #hud .s { font-size: 14px; opacity: .75; margin-top: 3px; max-width: 560px; }
+    #panel { position: fixed; right: 22px; bottom: 22px; display: flex; flex-direction: column; gap: 10px; align-items: stretch; width: 230px; color: #dfe6f3; font-size: 12px; }
+    #panel label { display: flex; flex-direction: column; gap: 4px; background: #0b0d16cc; border: 1px solid #ffffff1a; border-radius: 10px; padding: 9px 11px; }
+    #panel input[type=range] { width: 100%; accent-color: #ff2bd6; }
+    #panel button { background: #ff2bd622; color: #fff; border: 1px solid #ff2bd6aa; border-radius: 10px; padding: 9px 11px; font-size: 13px; cursor: pointer; }
+    #panel button:hover { background: #ff2bd644; }
+    #panel .row { display: flex; justify-content: space-between; }
+    #err { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; color: #ffb4c8; font-size: 16px; text-align: center; padding: 40px; }
+    .shot #hud, .shot #panel, .shot #start, .shot #caption { display: none; }
+    #start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at center, #0a0c18ee, #020306f8); color: #e9ecf1; z-index: 10; transition: opacity .8s; }
+    #start.gone { opacity: 0; pointer-events: none; }
+    #start .k { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; opacity: .55; }
+    #start .t { font-size: 54px; font-weight: 700; letter-spacing: -.01em; text-shadow: 0 0 28px #ff2bd666; }
+    #start .s { font-size: 16px; opacity: .75; max-width: 560px; text-align: center; line-height: 1.5; }
+    #start .row { display: flex; gap: 12px; margin-top: 8px; }
+    #start button { background: #ff2bd626; color: #fff; border: 1px solid #ff2bd6bb; border-radius: 12px; padding: 12px 22px; font-size: 15px; cursor: pointer; }
+    #start button.alt { background: #2bf3ff14; border-color: #2bf3ff88; }
+    #start button:disabled { opacity: .35; cursor: default; }
+    #start .load { font-size: 13px; opacity: .6; height: 16px; }
+    #start .bar { width: 340px; height: 4px; border-radius: 2px; background: #ffffff1a; overflow: hidden; margin-top: 6px; }
+    #start .fill { width: 0; height: 100%; background: linear-gradient(90deg, #ff2bd6, #2bf3ff); box-shadow: 0 0 12px #ff2bd6aa; transition: width .25s; }
+    #caption { position: fixed; left: 50%; bottom: 46px; transform: translateX(-50%); text-align: center; color: #eef1f6; pointer-events: none; opacity: 0; transition: opacity .7s; text-shadow: 0 1px 18px #000; }
+    #caption.on { opacity: 1; }
+    #caption .t { font-size: 13px; letter-spacing: .26em; text-transform: uppercase; opacity: .75; }
+    #caption .s { font-size: 19px; margin-top: 6px; max-width: 760px; }
+    .touring #hud, .touring #panel, .starting #hud, .starting #panel { display: none; }
+  </style>
+</head>
+<body class="starting">
+  <div id="hud"><div class="k">Daedala → three.js WebGPU · live water, cables, steam</div><div class="t">Monsoon Alley</div>
+    <div class="s">A cyberpunk street in a cloudburst: drag to look around, scroll to move closer. Everything you see moving is simulated live in your browser.</div></div>
+  <div id="panel"></div>
+  <div id="err"></div>
+  <div id="caption"></div>
+  <div id="start"><div class="k">Daedala · three.js WebGPU</div><div class="t">Monsoon Alley</div>
+    <div class="s">A cyberpunk street in a cloudburst. Rain, wind, water, cloth, cables and falling wreckage, all simulated live in your browser. Turn your sound on.</div>
+    <div class="row"><button id="watch" disabled>Watch the storm</button><button id="explore" class="alt" disabled>Explore</button></div><div class="bar"><div class="fill" id="fill"></div></div><div class="load" id="load">Downloading the street…</div></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
